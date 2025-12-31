@@ -1,18 +1,18 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export const affirmations = pgTable("affirmations", {
+  id: serial("id").primaryKey(),
+  text: text("text").notNull(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const insertAffirmationSchema = createInsertSchema(affirmations).pick({
+  text: true,
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export type Affirmation = typeof affirmations.$inferSelect;
+export type InsertAffirmation = z.infer<typeof insertAffirmationSchema>;
+
+export type CreateAffirmationRequest = InsertAffirmation;
+export type AffirmationResponse = Affirmation;
